@@ -1,0 +1,32 @@
+name: "Copilot Setup Steps"
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 59
+    steps:
+      - name: Verify GitHub CLI
+        run: gh --version
+
+      - name: Verify Node.js
+        run: node --version && npm --version
+
+      - name: Verify Python
+        run: python3 --version
+
+      - name: Verify search tools
+        run: rg --version && jq --version
+
+      - name: Verify Git
+        run: git --version
