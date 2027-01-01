@@ -16,6 +16,9 @@ jobs:
       contents: read
     timeout-minutes: 59
     steps:
+      - name: Install search tools
+        run: sudo apt-get update && sudo apt-get install -y ripgrep jq
+
       - name: Verify GitHub CLI
         run: gh --version
 
